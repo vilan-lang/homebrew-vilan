@@ -8,30 +8,30 @@
 class Vilan < Formula
   desc "Language toolchain for vilan: the compiler and the language server"
   homepage "https://vilan-lang.org/docs/"
-  version "0.56.1"
+  version "0.57.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.56.1/vilan-aarch64-apple-darwin.tar.gz"
-      sha256 "395dde3d0ba69108788a8dd9e13a81f8bd233160a15f155aa0f742852b4e852f"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.57.0/vilan-aarch64-apple-darwin.tar.gz"
+      sha256 "96e88721ccfba5a361b98387b171bb21f80464cc1bf68c7bfad4ec9565e09ad8"
     end
 
     on_intel do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.56.1/vilan-x86_64-apple-darwin.tar.gz"
-      sha256 "451ac19ac58a4666ff0fba355723ef69e5a3538f4e6e42af2b00b520d9ef24f9"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.57.0/vilan-x86_64-apple-darwin.tar.gz"
+      sha256 "e571c317c819cbd1236ebe47f3b727821d664efe0bdbd468c14970bbf77c2b79"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.56.1/vilan-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "43b327ec92a8b2049d4bcf2196baca0a7afca17a2b8084d5eea57682b3c28080"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.57.0/vilan-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "1255f21caae8cc2bd4fc6068804153c809eec3a39e5808593b1fe3c9ab4cb901"
     end
 
     on_intel do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.56.1/vilan-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c51e9cae74806ca060eee325f15e8b747d6671fded4a5eafdb00b3936989361d"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.57.0/vilan-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "074df7b6cef6ebbdd817b2f217754207861aac2af3467c0e91e82f8818b384ba"
     end
   end
 
