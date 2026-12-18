@@ -8,40 +8,46 @@
 class Vilan < Formula
   desc "Language toolchain for vilan: the compiler and the language server"
   homepage "https://vilan-lang.org/docs/"
-  version "0.58.0"
+  version "0.59.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.58.0/vilan-aarch64-apple-darwin.tar.gz"
-      sha256 "f45af32bbceebf943c2ec10030b6329f4b50a3e798320e140f22b2062fc2252b"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.59.0/vilan-aarch64-apple-darwin.tar.gz"
+      sha256 "90aabf87f90d1354d1c31de234dae31b5d80b2897d82225bc95e4479d9e4a3eb"
     end
 
     on_intel do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.58.0/vilan-x86_64-apple-darwin.tar.gz"
-      sha256 "3ad1233f299f5f7b61fe68351da1ff6cf8394b2be58505dafab4575ab400eb78"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.59.0/vilan-x86_64-apple-darwin.tar.gz"
+      sha256 "cb8c6f47b8a3eac5d08e1d88b92a2864a8e3fb73ade351353bf8f84688afebf8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.58.0/vilan-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "b50f3f35e0a181d4a6f31f556a6c948d622b1d1408e30690195bdddad4b8f1be"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.59.0/vilan-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "718f6482b9859a2e02e2f22d3b736feb3a5f1034f8f7a738323b7a18e4c51923"
     end
 
     on_intel do
-      url "https://github.com/vilan-lang/vilan/releases/download/v0.58.0/vilan-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "1f6c00a8125c11c437cebfaf66bdef95492774a4ceca694770ce04479abb69ea"
+      url "https://github.com/vilan-lang/vilan/releases/download/v0.59.0/vilan-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "4a5a4bb3ec994b428162c9397762348102f7fc35e6b4f8e018b8564c9b11a535"
     end
   end
 
   def install
     bin.install "vilan", "vilan-lsp"
+    # The JavaScript dev host's node addon (`vilan run --watch` of a GPU app
+    # loads it into node). `vilan` looks for it beside the file it runs from,
+    # which is this keg's `bin/vilan` once the prefix's link is resolved, so
+    # it goes into the same `bin`.
+    bin.install Dir["libvilan_rt_gfx_node-*.{so,dylib}"]
     # Both licenses travel with the binaries they cover: the archive carries
     # them, and redistributing under either one means shipping its text. The
     # third-party notices cover the statically linked crates the same way.
     prefix.install "LICENSE-MIT", "LICENSE-APACHE"
     prefix.install "THIRD-PARTY-NOTICES.txt" if File.exist?("THIRD-PARTY-NOTICES.txt")
+    prefix.install "THIRD-PARTY-NOTICES-gfx-node.txt" if File.exist?("THIRD-PARTY-NOTICES-gfx-node.txt")
   end
 
   test do
